@@ -1,0 +1,515 @@
+[
+  {
+    "type": "function",
+    "name": "set_camera_view",
+    "description": "Xoay camera 3D sang góc chuẩn (iso, front, back, left, right, top, fit) hoặc zoom tập trung vào các khối Group cụ thể.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": [
+            "iso",
+            "front",
+            "back",
+            "left",
+            "right",
+            "top",
+            "fit"
+          ],
+          "description": "Góc nhìn chuẩn muốn chuyển tới."
+        },
+        "focusGroupIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Danh sách groupId cần zoom camera tập trung vào (ưu tiên nếu có)."
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "name": "select_groups",
+    "description": "Chọn (highlight màu cam) một hoặc nhiều khối Group trong khung 3D, hoặc bỏ chọn tất cả.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "groupIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Danh sách ID các khối Group cần chọn."
+        },
+        "focus": {
+          "type": "boolean",
+          "description": "True nếu muốn zoom camera tới các khối vừa chọn."
+        },
+        "clear": {
+          "type": "boolean",
+          "description": "True nếu muốn bỏ chọn toàn bộ."
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "name": "set_visibility",
+    "description": "Ẩn, cô lập (chỉ giữ lại các khối chỉ định và ẩn phần còn lại), hiện lại các khối cụ thể hoặc hiện lại toàn bộ mô hình 3D.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "hide",
+            "isolate",
+            "show",
+            "show_all"
+          ],
+          "description": "Hành động hiển thị cần thực hiện."
+        },
+        "groupIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Danh sách groupId áp dụng (không cần nếu action là show_all)."
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "rename_groups",
+    "description": "Đổi tên một hoặc nhiều khối Group 3D sang tên tiếng Việt rõ ràng theo hạng mục thi công booth.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "groupId": {
+                "type": "string",
+                "description": "ID của khối Group."
+              },
+              "newName": {
+                "type": "string",
+                "description": "Tên mới rõ ràng bằng tiếng Việt."
+              }
+            },
+            "required": [
+              "groupId",
+              "newName"
+            ]
+          },
+          "description": "Danh sách các khối cần đổi tên."
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "assign_production_specs",
+    "description": "Gắn hoặc cập nhật Quy cách sản xuất & vật liệu (Ván MDF, Formex, Khung sắt, Diecut, Mockup, Hộp đèn, LED...) cho một hoặc hàng loạt khối Group 3D.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "groupId": {
+                "type": "string",
+                "description": "ID của khối Group cần gắn quy cách."
+              },
+              "presetId": {
+                "type": "string",
+                "description": "ID mẫu quy cách có sẵn (nếu dùng mẫu chuẩn trong danh sách specPresets)."
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "van",
+                  "fomex",
+                  "khung-sat",
+                  "diecut",
+                  "mockup",
+                  "hop-den",
+                  "led",
+                  "custom"
+                ],
+                "description": "Nhóm quy cách sản xuất."
+              },
+              "material": {
+                "type": "string",
+                "description": "Vật liệu chính (VD: Ván MDF CNC đóng khối)."
+              },
+              "finish": {
+                "type": "string",
+                "description": "Hoàn thiện bề mặt (VD: Hoàn thiện dán decal)."
+              },
+              "spec": {
+                "type": "string",
+                "description": "Mô tả quy cách sản xuất ngắn gọn, đúng thuật ngữ xưởng thi công."
+              },
+              "quantity": {
+                "type": "number",
+                "description": "Số lượng (mặc định 1)."
+              },
+              "unit": {
+                "type": "string",
+                "description": "Đơn vị tính (VD: cái, cụm, bộ, m²)."
+              },
+              "note": {
+                "type": "string",
+                "description": "Ghi chú thi công bổ sung nếu có."
+              }
+            },
+            "required": [
+              "groupId"
+            ]
+          },
+          "description": "Danh sách các khối và quy cách sản xuất tương ứng."
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "remove_production_specs",
+    "description": "Gỡ bỏ quy cách sản xuất khỏi các khối chỉ định hoặc xóa toàn bộ quy cách đã gắn.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "groupIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Danh sách groupId cần gỡ quy cách."
+        },
+        "all": {
+          "type": "boolean",
+          "description": "True nếu muốn gỡ quy cách của toàn bộ mô hình."
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "name": "create_custom_group",
+    "description": "Gộp (Group) từ 2 khối trở lên thành một nhóm mới. Các khối đó nằm bên trong nhóm mới, không còn đứng riêng ở ngoài. Dùng được cả id trong subGroups.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Tên nhóm mới (VD: Cụm quầy tiếp tân)."
+        },
+        "groupIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Danh sách ID các khối cần gộp chung."
+        }
+      },
+      "required": [
+        "name",
+        "groupIds"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "ungroup_groups",
+    "description": "Tách nhóm (Ungroup) đúng một cấp: các món bên trong ra ngoài, nhóm con vẫn còn nguyên. Quy cách gắn cho cả nhóm sẽ bị gỡ, quy cách gắn cho món bên trong được giữ.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "groupIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Danh sách ID các khối Group cần bỏ Group / tách nhỏ."
+        }
+      },
+      "required": [
+        "groupIds"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "configure_viewer",
+    "description": "Thay đổi cài đặt môi trường 3D: đơn vị hiển thị (mm/cm/m), tỷ lệ gốc (m/cm/mm), lưới sàn, khung bao kích thước, ghim quy cách, chế độ tối/sáng, công cụ thao tác.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "displayUnit": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "cm",
+            "m"
+          ]
+        },
+        "sourceScale": {
+          "type": "string",
+          "enum": [
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
+        "showGrid": {
+          "type": "boolean"
+        },
+        "showOverallBox": {
+          "type": "boolean"
+        },
+        "showSpecPins": {
+          "type": "boolean"
+        },
+        "darkStudio": {
+          "type": "boolean"
+        },
+        "selectByGroup": {
+          "type": "boolean"
+        },
+        "toolMode": {
+          "type": "string",
+          "enum": [
+            "orbit",
+            "inspect",
+            "marquee",
+            "measure",
+            "markup"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "name": "measure_between_groups",
+    "description": "Đo khoảng cách thực tế 3D giữa 2 khối Group và vẽ đường kích thước ngay trên khung 3D, hoặc xóa toàn bộ đường đo.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "groupIdA": {
+          "type": "string",
+          "description": "ID khối thứ nhất."
+        },
+        "groupIdB": {
+          "type": "string",
+          "description": "ID khối thứ hai."
+        },
+        "clearAll": {
+          "type": "boolean",
+          "description": "True để xóa tất cả các đường đo hiện có."
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "name": "capture_viewport_screenshot",
+    "description": "Chụp ảnh 3D độ phân giải cao (2.5K PNG) của góc nhìn hiện tại để tải về máy hoặc đưa vào mục Ảnh Render của dự án.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "download",
+            "addToRender"
+          ],
+          "description": "download = tải ảnh PNG về máy, addToRender = thêm vào Ảnh Render dự án."
+        },
+        "cleanCapture": {
+          "type": "boolean",
+          "description": "True để ẩn lưới sàn và khung kích thước khi chụp ảnh sạch."
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "create_3d_note",
+    "description": "Tạo mới và lưu một góc Note 3D ngay tại góc nhìn hiện tại kèm mũi tên và nhãn ghi chú chỉ thẳng vào các khối Group cụ thể.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "noteTitle": {
+          "type": "string",
+          "description": "Tên góc Note (VD: Ghi chú mặt tiền)."
+        },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "groupId": {
+                "type": "string",
+                "description": "ID khối Group mà mũi tên cần chỉ tới."
+              },
+              "text": {
+                "type": "string",
+                "description": "Nội dung ghi chú ngắn gọn, rõ ràng (tiếng Việt)."
+              },
+              "color": {
+                "type": "string",
+                "description": "Mã màu hex nổi bật (VD: #e11d48, #2563eb, #059669, #d97706)."
+              }
+            },
+            "required": [
+              "text"
+            ]
+          },
+          "description": "Danh sách các mũi tên + chữ ghi chú muốn vẽ lên góc nhìn."
+        }
+      },
+      "required": [
+        "noteTitle",
+        "annotations"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "export_saved_notes",
+    "description": "Xuất hàng loạt các góc Note 3D đã lưu thành file PDF, ảnh PNG hoặc chèn vào Bản vẽ kỹ thuật (BVKT).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": [
+            "pdf",
+            "png",
+            "bvkt"
+          ],
+          "description": "Định dạng xuất cho các góc Note 3D."
+        },
+        "noteIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Danh sách ID góc Note cần xuất (bỏ trống để xuất toàn bộ Note đã lưu)."
+        }
+      },
+      "required": [
+        "format"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "open_drawings",
+    "description": "Mở trình Xem trước & Chỉnh sửa BVKT 2D, mở hộp thoại xuất bản vẽ, mở phần Bản vẽ AutoCAD (DXF / PDF), hoặc xuất thẳng PDF BVKT cho tổng thể hoặc các khối Group chỉ định.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "preview",
+            "modal",
+            "export_pdf",
+            "add_to_bvkt",
+            "autocad"
+          ],
+          "description": "preview = mở giao diện xem trước & chỉnh sửa BVKT; modal = mở hộp thoại chọn khối để xuất BVKT; export_pdf = xuất thẳng PDF BVKT; add_to_bvkt = chèn thẳng vào hồ sơ BVKT; autocad = mở phần Bản vẽ AutoCAD, người dùng bấm Dàn bản vẽ rồi tải DXF hoặc PDF."
+        },
+        "includeOverall": {
+          "type": "boolean",
+          "description": "Có kèm mặt chiếu toàn bộ gian hàng hay không (mặc định true)."
+        },
+        "groupIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Danh sách groupId cần xuất bản vẽ."
+        },
+        "layoutMode": {
+          "type": "string",
+          "enum": [
+            "combined2x2",
+            "separate4"
+          ],
+          "description": "Bố cục 2x2 gộp 4 mặt chiếu hoặc 4 trang riêng."
+        }
+      },
+      "required": [
+        "mode"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "sync_specs_to_bom",
+    "description": "Đẩy toàn bộ các hạng mục đã gắn quy cách sản xuất trong môi trường 3D sang bảng BOM của Hồ sơ sản xuất.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "confirm": {
+          "type": "boolean",
+          "description": "Đặt true để thực hiện đồng bộ."
+        }
+      },
+      "required": [
+        "confirm"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "open_panel",
+    "description": "Mở hoặc đóng các bảng điều khiển trong trình xem 3D.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "panel": {
+          "type": "string",
+          "enum": [
+            "parts",
+            "notes",
+            "measurements",
+            "spec_editor"
+          ],
+          "description": "parts = danh sách khối/mesh, notes = danh sách Note 3D đã lưu, measurements = danh sách số đo, spec_editor = khung sửa quy cách khối đang chọn."
+        },
+        "open": {
+          "type": "boolean",
+          "description": "True để mở, false để đóng."
+        }
+      },
+      "required": [
+        "panel",
+        "open"
+      ]
+    }
+  }
+]

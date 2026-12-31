@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/fw-logo.png" />
+    <title>Bóc Tách Sản Xuất Booth</title>
+    <meta
+      name="description"
+      content="Mini App giúp designer và đội ngũ thi công nhanh chóng bóc tách bản vẽ sản xuất cho gian hàng triển lãm (Exhibition Booth)."
+    />
+    <meta property="og:title" content="Bóc Tách Sản Xuất Booth" />
+    <meta
+      property="og:description"
+      content="Mini App giúp designer và đội ngũ thi công nhanh chóng bóc tách bản vẽ sản xuất cho gian hàng triển lãm (Exhibition Booth)."
+    />
+    <script>
+      // Bật nền tối ngay từ đầu nếu lần trước đã chọn, để không bị nháy trắng
+      try {
+        if (localStorage.getItem("fwop_theme") === "dark") document.documentElement.classList.add("studio-dark");
+      } catch {}
+    </script>
+  </head>
+  <body class="bg-canvas text-ink antialiased selection:bg-accent-soft selection:text-ink">
+    <div id="root">
+      <div
+        style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;"
+      >
+        <img
+          src="/fw-logo.png"
+          alt="FW"
+          style="width:56px;height:56px;object-fit:contain;animation:fw-boot 1.4s ease-in-out infinite;"
+        />
+        <span style="font-family:system-ui,sans-serif;font-size:12px;opacity:0.7;">
+          Đang khởi động FW.Op...
+        </span>
+      </div>
+      <style>
+        @keyframes fw-boot {
+          0%, 100% { transform: translateY(0) scale(0.96); opacity: 0.85; }
+          50% { transform: translateY(-3px) scale(1.06); opacity: 1; }
+        }
+      </style>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
